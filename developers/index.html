@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DelQuant public API documentation for NBA projections, player intelligence, historical replay, and integration samples.">
   <title>DelQuant | Developer Documentation</title>
   <link rel="stylesheet" href="../site.css">
@@ -93,46 +94,357 @@
     }
   </style>
 </head>
-<body class="docs-page"><div class="noise" aria-hidden="true"></div>
-<header class="hero docs-hero"><div class="shell"><div class="topline page-topline"><a class="brand" href="../">DELQUANT</a><nav class="site-nav" aria-label="Primary"><a href="../#intelligence">The platform</a><a href="../#solutions">Solutions</a><a href="../methodology/">Methodology</a><a href="../developers/">Developers</a><a href="../contact/">Contact</a></nav><a class="header-cta" href="mailto:teebu@randbalgolabs.com?subject=DelQuant%20demo%20request">Request a demo <span aria-hidden="true">→</span></a></div><div class="hero-grid"><section class="hero-copy"><p class="eyebrow">Public developer documentation</p><h1>Build on DelQuant NBA intelligence.</h1><p class="lede">Use the API to ingest projections, player context, historical replay, archetypes, and decision tools into your own product. Use DelQuant as your provider—or add it alongside your current source.</p><div class="cta-row"><a class="button button-primary" href="../api/delquant-api-samples.zip" download>Download sample kit <span aria-hidden="true">→</span></a><a class="button button-secondary" href="mailto:teebu@randbalgolabs.com?subject=DelQuant%20API%20access">Request API access <span aria-hidden="true">→</span></a></div></section><aside class="hero-panel"><div class="stat"><span class="stat-label">API version</span><strong>1.2.0</strong></div><div class="stat"><span class="stat-label">Delivery</span><strong>JSON · API · batch</strong></div><div class="stat"><span class="stat-label">Refresh</span><strong>Nightly and pre-game</strong></div></aside></div></div></header>
-<main class="shell"><div class="docs-layout"><aside class="docs-nav"><p class="eyebrow">On this page</p><a href="#quickstart">Quickstart</a><a href="#service">Service</a><a href="#auth">Authentication</a><a href="#projections">Live projections</a><a href="#horizons">Projection horizons</a><a href="#short-horizon-services">Short-horizon services</a><a href="#replay">Historical replay</a><a href="#intelligence">Player intelligence</a><a href="#archetypes">Archetypes and traits</a><a href="#tools">Decision tools</a><a href="#internal">Protected feeds</a><a href="#samples">Sample outputs</a></aside><article>
-<section class="section docs-section" id="quickstart"><div class="section-head"><p class="eyebrow">01 · Quickstart</p><h2>Make your first request.</h2><p class="lede">Resolve a canonical player, pull a projection, then add the context your product needs.</p></div><div class="card"><div class="code">export DELQUANT_BASE_URL="https://backend-production-644d7.up.railway.app"
+<body class="docs-page">
+<div class="noise" aria-hidden="true">
+</div>
+<header class="hero docs-hero">
+<div class="shell">
+<div class="topline page-topline">
+<a class="brand" href="../">DELQUANT</a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../#intelligence">The platform</a>
+<a href="../#solutions">Solutions</a>
+<a href="../methodology/">Methodology</a>
+<a href="../developers/">Developers</a>
+<a href="../contact/">Contact</a>
+</nav>
+<a class="header-cta" href="mailto:teebu@randbalgolabs.com?subject=DelQuant%20demo%20request">Request a demo <span aria-hidden="true">→</span>
+</a>
+</div>
+<div class="hero-grid">
+<section class="hero-copy">
+<p class="eyebrow">Public developer documentation</p>
+<h1>Build on DelQuant NBA intelligence.</h1>
+<p class="lede">Use the API to ingest projections, player context, historical replay, archetypes, and decision tools into your own product. Use DelQuant as your provider—or add it alongside your current source.</p>
+<div class="cta-row">
+<a class="button button-primary" href="../api/delquant-api-samples.zip" download>Download sample kit <span aria-hidden="true">→</span>
+</a>
+<a class="button button-secondary" href="mailto:teebu@randbalgolabs.com?subject=DelQuant%20API%20access">Request API access <span aria-hidden="true">→</span>
+</a>
+</div>
+</section>
+<aside class="hero-panel">
+<div class="stat">
+<span class="stat-label">API version</span>
+<strong>1.2.0</strong>
+</div>
+<div class="stat">
+<span class="stat-label">Delivery</span>
+<strong>JSON · API · batch</strong>
+</div>
+<div class="stat">
+<span class="stat-label">Refresh</span>
+<strong>Nightly and pre-game</strong>
+</div>
+</aside>
+</div>
+</div>
+</header>
+<main class="shell">
+<div class="docs-layout">
+<aside class="docs-nav">
+<p class="eyebrow">On this page</p>
+<a href="#quickstart">Quickstart</a>
+<a href="#service">Service</a>
+<a href="#auth">Authentication</a>
+<a href="#projections">Live projections</a>
+<a href="#horizons">Projection horizons</a>
+<a href="#short-horizon-services">Short-horizon services</a>
+<a href="#replay">Historical replay</a>
+<a href="#intelligence">Player intelligence</a>
+<a href="#archetypes">Archetypes and traits</a>
+<a href="#tools">Decision tools</a>
+<a href="#internal">Protected feeds</a>
+<a href="#samples">Sample outputs</a>
+</aside>
+<article>
+<section class="section docs-section" id="quickstart">
+<div class="section-head">
+<p class="eyebrow">01 · Quickstart</p>
+<h2>Make your first request.</h2>
+<p class="lede">Resolve a canonical player, pull a projection, then add the context your product needs.</p>
+</div>
+<div class="card">
+<div class="code">export DELQUANT_BASE_URL="https://backend-production-644d7.up.railway.app"
 export DELQUANT_API_KEY="YOUR_API_KEY"
 
 curl "$DELQUANT_BASE_URL/players/lookup?query=Shai%20Gilgeous-Alexander&limit=1" \
-  -H "X-API-Key: $DELQUANT_API_KEY"</div><div class="cta-row"><a class="button button-primary" href="../api/openapi.json" download>Download OpenAPI JSON</a></div><p class="fine-print">The service URL, credentials, rate limits, and commercial access are provided during integration.</p></div></section>
-<section class="section docs-section" id="service"><div class="section-head"><p class="eyebrow">02 · Service</p><h2>NBA intelligence as an integration layer.</h2></div><div class="card"><p>DelQuant delivers structured NBA projections, player context, historical replay, roster intelligence, and decision tools through a FastAPI JSON service. Use it as your primary projections provider or alongside an existing feed when you need a deeper model layer.</p><ul class="section-list"><li>Nightly refresh with optional morning refresh</li><li>Pre-game projections and scheduled delivery</li><li>JSON responses designed for product, analyst, DFS, and sportsbook workflows</li><li>API keys and service-to-service access</li><li>Live in-game updates are not part of the initial service</li></ul></div></section>
-<section class="section docs-section" id="auth"><div class="section-head"><p class="eyebrow">03 · Authentication</p><h2>Restricted service-to-service access.</h2></div><div class="card"><p>Protected endpoints use the <code>X-API-Key</code> request header.</p><div class="code">X-API-Key: YOUR_API_KEY</div><ul class="section-list"><li><strong>200</strong> request succeeded</li><li><strong>401</strong> missing or invalid key</li><li><strong>404</strong> requested player, date, or artifact unavailable</li><li><strong>422</strong> invalid parameter or request body</li><li><strong>503</strong> required service configuration unavailable</li></ul></div></section>
-<section class="section docs-section" id="projections"><div class="section-head"><p class="eyebrow">04 · Live projections</p><h2>The core feed.</h2><p class="lede">Start with a clean player projection. Add uncertainty, confidence, schedule context, or a downstream workflow when you need it.</p></div><div class="endpoint"><span class="method">GET</span><span class="path">/health</span><p>Check service liveness and version.</p><div class="code">{"status":"ok","engine":"delquant","version":"1.2.0"}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/players/lookup</span><p>Resolve names or IDs to the canonical identity used by every downstream call.</p><div class="code">GET /players/lookup?query=203999&limit=10
+  -H "X-API-Key: $DELQUANT_API_KEY"</div>
+<div class="cta-row">
+<a class="button button-primary" href="../api/openapi.json" download>Download OpenAPI JSON</a>
+</div>
+<p class="fine-print">The service URL, credentials, rate limits, and commercial access are provided during integration.</p>
+</div>
+</section>
+<section class="section docs-section" id="service">
+<div class="section-head">
+<p class="eyebrow">02 · Service</p>
+<h2>NBA intelligence as an integration layer.</h2>
+</div>
+<div class="card">
+<p>DelQuant delivers structured NBA projections, the validated DailyEngine V3 slate artifact, player context, historical replay, roster intelligence, and decision tools through a FastAPI JSON service. Use it as your primary projections provider or alongside an existing feed when you need a deeper model layer.</p>
+<ul class="section-list">
+<li>Nightly refresh with optional morning refresh</li>
+<li>Pre-game projections and scheduled delivery</li>
+<li>Validated V3 daily artifacts with no-lookahead metadata</li>
+<li>JSON responses designed for product, analyst, DFS, and sportsbook workflows</li>
+<li>API keys and service-to-service access</li>
+<li>Live in-game updates are not part of the initial service</li>
+</ul>
+</div>
+</section>
+<section class="section docs-section" id="auth">
+<div class="section-head">
+<p class="eyebrow">03 · Authentication</p>
+<h2>Restricted service-to-service access.</h2>
+</div>
+<div class="card">
+<p>Protected endpoints use the <code>X-API-Key</code> request header.</p>
+<div class="code">X-API-Key: YOUR_API_KEY</div>
+<ul class="section-list">
+<li>
+<strong>200</strong> request succeeded</li>
+<li>
+<strong>401</strong> missing or invalid key</li>
+<li>
+<strong>404</strong> requested player, date, or artifact unavailable</li>
+<li>
+<strong>422</strong> invalid parameter or request body</li>
+<li>
+<strong>503</strong> required service configuration unavailable</li>
+</ul>
+</div>
+</section>
+<section class="section docs-section" id="projections">
+<div class="section-head">
+<p class="eyebrow">04 · Live projections</p>
+<h2>The core feed.</h2>
+<p class="lede">Start with a clean player projection. Add uncertainty, confidence, schedule context, or a downstream workflow when you need it.</p>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/health</span>
+<p>Check service liveness and version.</p>
+<div class="code">{"status":"ok","engine":"delquant","version":"1.2.0"}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/players/lookup</span>
+<p>Resolve names or IDs to the canonical identity used by every downstream call.</p>
+<div class="code">GET /players/lookup?query=203999&limit=10
 
-{"query":"203999","players":[{"player_id":"203999","id":"203999","name":"Example Player","team":"DEN","position":"C"}],"count":1}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/projections/today</span><p>Return current player projections, minutes, category forecasts, uncertainty, and confidence.</p><div class="code">GET /projections/today
+{"query":"203999","players":[{"player_id":"203999","id":"203999","name":"Example Player","team":"DEN","position":"C"}],"count":1}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/projections/today</span>
+<p>Return current player projections, minutes, category forecasts, uncertainty, and confidence.</p>
+<div class="code">GET /projections/today
 
-{"as_of_date":"2026-09-23","projection_mode":"season_baseline","players":[{"player_id":"203999","name":"Example Player","team":"DEN","position":"C","projected_minutes":34.2,"pts":26.8,"pts_std":5.42,"pts_conf":0.72,"reb":12.1,"reb_std":2.88,"reb_conf":0.68,"ast":8.9,"ast_std":2.41,"ast_conf":0.65,"fg3m":1.8,"stl":1.4,"blk":1.1}]}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/game-day/projections</span><p>Return dated slate projections with opponent, location, rest, back-to-back, and contextual adjustments.</p><div class="code">GET /api/game-day/projections?date=2026-09-23&include_contextual_variance=true
+{"as_of_date":"2026-09-23","projection_mode":"season_baseline","players":[{"player_id":"203999","name":"Example Player","team":"DEN","position":"C","projected_minutes":34.2,"pts":26.8,"pts_std":5.42,"pts_conf":0.72,"reb":12.1,"reb_std":2.88,"reb_conf":0.68,"ast":8.9,"ast_std":2.41,"ast_conf":0.65,"fg3m":1.8,"stl":1.4,"blk":1.1}]}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/game-day/projections</span>
+<p>Return dated slate projections with opponent, location, rest, back-to-back, and contextual adjustments.</p>
+<div class="code">GET /api/game-day/projections?date=2026-09-23&include_contextual_variance=true
 
-{"date":"2026-09-23","projection_mode":"game_day","players":[{"player_id":"203999","team":"DEN","opponent":"MIA","location":"home","is_b2b":false,"projected_minutes":34.7,"pts":27.4,"reb":12.0,"ast":9.2,"context":["home","standard_rest"]}]}</div></div></section>
-<section class="section docs-section" id="horizons"><div class="section-head"><p class="eyebrow">05 · Projection horizons</p><h2>Use the horizon that matches the decision.</h2><p class="lede">The same engine can expose structural rest-of-season expectations and more responsive short-window views for today, DFS, sportsbook, and player-market workflows.</p></div><div class="card"><div class="tag-row"><span class="tag">season_baseline</span><span class="tag">recency_10</span><span class="tag">recency_5</span><span class="tag">recency_1</span><span class="tag">game_day</span></div><p>Pass the mode explicitly. Every horizon response keeps the structural projection visible and reports how much recency affected the adjusted result.</p><div class="code">GET /projections/today?projection_mode=recency_5
+{"date":"2026-09-23","projection_mode":"game_day","players":[{"player_id":"203999","team":"DEN","opponent":"MIA","location":"home","is_b2b":false,"projected_minutes":34.7,"pts":27.4,"reb":12.0,"ast":9.2,"context":["home","standard_rest"]}]}</div>
+</div>
+</section>
+<section class="section docs-section" id="horizons">
+<div class="section-head">
+<p class="eyebrow">05 · Projection horizons</p>
+<h2>Use the horizon that matches the decision.</h2>
+<p class="lede">The core feed provides the structural season baseline. The validated DailyEngine V3 artifact adds dated historical-context adjustments, constrained depth-chart minutes, rotation rank, starter-status provenance, recent form, and uncertainty for the next slate.</p>
+</div>
+<div class="card">
+<div class="tag-row">
+<span class="tag">season_baseline</span>
+<span class="tag">dailyengine_v3_historical_context_depth_chart</span>
+<span class="tag">game_day</span>
+<span class="tag">daily_ewm</span>
+</div>
+<p>Keep the structural projection and adjusted daily projection visible together. The daily request selector remains compatible with <code>game_day</code> and <code>daily_ewm</code>, while the response reports the actual served V3 artifact model and projection mode.</p>
+<div class="code">GET /api/services/daily/projections?date=2026-11-30&projection_mode=daily_ewm
 
-{"as_of_date":"2026-09-23","model_version":"delquant-1.2","projection_mode":"recency_5","recency_window":5,"recency_weight":0.65,"players":[{"player_id":"203999","name":"Example Player","team":"DEN","structural_projection":{"pts":25.4,"reb":11.8,"ast":8.3},"adjusted_projection":{"pts":27.1,"reb":12.2,"ast":9.0},"confidence":{"pts":0.74,"reb":0.69,"ast":0.66},"reasons":["recent_usage_up","role_stable"]}]}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/projections/today?projection_mode={mode}</span><p>Use <code>season_baseline</code> for the structural view, <code>recency_10</code>, <code>recency_5</code>, or <code>recency_1</code> for increasingly responsive views, and <code>game_day</code> for slate-specific context.</p></div><div class="endpoint"><span class="method">GET</span><span class="path">/projections/player/{player_id}/modes</span><p>Compare all horizon outputs for one player in a single response.</p><div class="code">GET /projections/player/203999/modes?as_of_date=2026-09-23
+{"contract":"delquant-daily-projections-v1","as_of_date":"2026-11-30","model_version":"dailyengine-v3-historical-context-depth-chart","projection_mode":"dailyengine_v3_historical_context_depth_chart","no_lookahead":true,"projections":[{"player_id":"203999","player_name":"Example Player","team":"DEN","opponent":"MIA","projected_minutes":34.7,"minutes_rank":1,"minutes_role":"core_rotation","props":{"points":{"projection":27.1,"season_projection":25.4,"std_dev":5.42},"rebounds":{"projection":12.2,"season_projection":11.8,"std_dev":2.88}},"structural_projection":{"points":25.4,"rebounds":11.8},"adjusted_projection":{"points":27.1,"rebounds":12.2}}]}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/projections/today</span>
+<p>Return the structural season projection contract. Use the dated DailyEngine V3 service below for current slate context and depth-chart allocation.</p>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/projections/player/{player_id}/modes</span>
+<p>Compare all horizon outputs for one player in a single response.</p>
+<div class="code">GET /projections/player/203999/modes?as_of_date=2026-09-23
 
-{"player_id":"203999","as_of_date":"2026-09-23","modes":{"season_baseline":{"pts":25.4,"reb":11.8,"ast":8.3},"recency_10":{"pts":26.2,"reb":12.0,"ast":8.7},"recency_5":{"pts":27.1,"reb":12.2,"ast":9.0},"recency_1":{"pts":28.0,"reb":12.5,"ast":9.4},"game_day":{"pts":27.4,"reb":12.0,"ast":9.2}}}</div></div></section>
-<section class="section docs-section" id="short-horizon-services"><div class="section-head"><p class="eyebrow">06 · Short-horizon services</p><h2>Build decision products on top of the projection layer.</h2><p class="lede">Daily projections and Daily slate are downstream DelQuant service profiles for short-term decisions. They do not replace the structural or rest-of-season projection, and they do not require a separate long-term model.</p></div><div class="card-grid two-up"><article class="card"><span class="card-label">Market service</span><h3>Daily projections</h3><p>Use responsive player projections for individual-market research, market comparison, and decision workflows. Daily projections should consume the structural baseline plus <code>recency_5</code>, <code>recency_1</code>, or <code>game_day</code> context as appropriate; market filters, edge thresholds, and staking remain downstream application logic.</p><p class="fine-print">Primary surfaces: <code>/api/services/daily/projections</code> and <code>/api/game-day/projections</code>.</p></article><article class="card"><span class="card-label">DFS service</span><h3>Daily slate</h3><p>Use slate-specific projections and lineup context for fantasy decisions. Daily slate should consume <code>recency_5</code>, <code>recency_1</code>, or <code>game_day</code> outputs, then apply salary, ownership, contest, exposure, and lineup rules in its own decision layer.</p><p class="fine-print">Primary surfaces: <code>/api/services/daily/slate</code>, <code>/tools/lineup/optimize</code>, and <code>/tools/streaming-candidates</code>.</p></article></div><div class="card"><p><strong>Integration boundary.</strong> DelQuant owns the source projection, uncertainty, recency adjustment, and game context. Daily projections owns market decisions; Daily slate owns slate and lineup decisions. Keep the source projection and the applied adjustment visible in downstream payloads.</p></div></section>
-<section class="section docs-section" id="replay"><div class="section-head"><p class="eyebrow">06 · Historical replay</p><h2>Test the decision as it looked then.</h2></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/local/historical-projections</span><p>Generate no-lookahead projections for a past date. This is the surface for evaluation, provider comparisons, and reproducible research.</p><div class="code">GET /api/local/historical-projections?date=2025-01-15&seasons=3&use_game_day=false
+{"player_id":"203999","as_of_date":"2026-09-23","modes":{"season_baseline":{"pts":25.4,"reb":11.8,"ast":8.3},"recency_10":{"pts":26.2,"reb":12.0,"ast":8.7},"recency_5":{"pts":27.1,"reb":12.2,"ast":9.0},"recency_1":{"pts":28.0,"reb":12.5,"ast":9.4},"game_day":{"pts":27.4,"reb":12.0,"ast":9.2}}}</div>
+</div>
+</section>
+<section class="section docs-section" id="short-horizon-services">
+<div class="section-head">
+<p class="eyebrow">06 · Short-horizon services</p>
+<h2>Build decision products on top of the projection layer.</h2>
+<p class="lede">Daily projections and Daily slate are downstream DelQuant service profiles for short-term decisions. They do not replace the structural projection. The current dated artifact is DailyEngine V3: historical context plus constrained depth-chart minutes and explicit no-lookahead provenance.</p>
+</div>
+<div class="card-grid two-up">
+<article class="card">
+<span class="card-label">Market service</span>
+<h3>Daily projections</h3>
+<p>Use V3 player projections for individual-market research, market comparison, and decision workflows. Each row keeps <code>structural_projection</code> beside <code>adjusted_projection</code> and includes projected minutes, rotation rank, starter-status provenance, recent form, standard deviation, and available uncertainty ranges. Market filters, edge thresholds, and staking remain downstream application logic.</p>
+<p class="fine-print">Primary surfaces: <code>/api/services/daily/projections</code>, <code>/api/services/daily/projections/batch</code>, and <code>/api/game-day/projections</code>.</p>
+</article>
+<article class="card">
+<span class="card-label">DFS service</span>
+<h3>Daily slate</h3>
+<p>Use the validated V3 slate for fantasy decisions. It includes dated game assignments, opponent, location, projected minutes, depth-chart role, recent form, category props, and DelQuant’s default reference fantasy points. Salary, ownership, contest, exposure, and lineup rules remain in the downstream application layer.</p>
+<p class="fine-print">Primary surfaces: <code>/api/services/daily/slate</code>, <code>/tools/lineup/optimize</code>, and <code>/tools/streaming-candidates</code>.</p>
+</article>
+</div>
+<div class="card">
+<p>
+<strong>Integration boundary.</strong> DelQuant owns the structural projection, V3 historical-context adjustment, constrained minutes allocation, uncertainty, and game context. Daily projections owns market decisions; Daily slate owns slate and lineup decisions. Keep the source projection, applied adjustment, model version, as-of date, and <code>no_lookahead</code> flag visible downstream.</p>
+</div>
+</section>
+<section class="section docs-section" id="replay">
+<div class="section-head">
+<p class="eyebrow">06 · Historical replay</p>
+<h2>Test the decision as it looked then.</h2>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/local/historical-projections</span>
+<p>Generate no-lookahead projections for a past date. This is the surface for evaluation, provider comparisons, and reproducible research.</p>
+<div class="code">GET /api/local/historical-projections?date=2025-01-15&seasons=3&use_game_day=false
 
-{"date":"2025-01-15","game_date":"2025-01-15","season_start_year":2024,"projection_mode":"season_baseline","no_lookahead":true,"game_id_source":"synthetic","count":1,"projections":[{"player_id":"203999","player_name":"Example Player","team":"DEN","opponent":"MIA","game_id":"2025-01-15_DEN_MIA","game_date":"2025-01-15","position":"C","role":"starter","projected_minutes":34.1,"location":"home","is_b2b":false,"rest_days":2,"props":{"pts":25.8,"reb":11.9,"ast":8.5}}]}</div></div></section>
-<section class="section docs-section" id="intelligence"><div class="section-head"><p class="eyebrow">07 · Player intelligence</p><h2>Go beyond the point estimate.</h2></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/team/player-profile</span><p>Return one combined view for a player: projection, variance, risk, archetype, competitive traits, historical comps, and capability flags.</p><div class="code">GET /api/team/player-profile?player_id=203999&comp_count=5
+{"date":"2025-01-15","game_date":"2025-01-15","season_start_year":2024,"projection_mode":"season_baseline","no_lookahead":true,"game_id_source":"synthetic","count":1,"projections":[{"player_id":"203999","player_name":"Example Player","team":"DEN","opponent":"MIA","game_id":"2025-01-15_DEN_MIA","game_date":"2025-01-15","position":"C","role":"starter","projected_minutes":34.1,"location":"home","is_b2b":false,"rest_days":2,"props":{"pts":25.8,"reb":11.9,"ast":8.5}}]}</div>
+</div>
+</section>
+<section class="section docs-section" id="intelligence">
+<div class="section-head">
+<p class="eyebrow">07 · Player intelligence</p>
+<h2>Go beyond the point estimate.</h2>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/team/player-profile</span>
+<p>Return one combined view for a player: projection, variance, risk, archetype, competitive traits, historical comps, and capability flags.</p>
+<div class="code">GET /api/team/player-profile?player_id=203999&comp_count=5
 
-{"player":{"player_id":"203999","name":"Example Player","team":"DEN","position":"C"},"projection":{"pts":26.8,"reb":12.1,"ast":8.9},"variance_and_confidence":{"pts_std":5.42,"pts_conf":0.72},"risk":{"availability":"medium","volatility":"medium"},"archetype_profile":{"primary":"two_way_interior_hub","fit_score":0.81},"competitive_traits":{"motor":0.74,"decision":0.69,"pressure":0.77},"historical_comps":[{"name":"Comparable Player","similarity":0.86}],"capability_flags":["rebounding","rim_pressure","playmaking"]}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/comps/search</span><p>Search the historical comparison archive.</p><div class="code">{"query":"Shai","matches":[{"player_id":"203999","player_name":"Shai Gilgeous-Alexander","team":"OKC","similarity":0.91}],"count":1}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/comps/player/{player_id}</span><p>Return the comparison set for one canonical player.</p></div></section>
-<section class="section docs-section" id="archetypes"><div class="section-head"><p class="eyebrow">08 · Archetypes and traits</p><h2>Turn player production into roster meaning.</h2></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/roster-construction/archetype-advanced/summary</span><p>Summarize advanced roster archetypes and player-shape signals.</p><div class="code">{"baselines":[{"archetype":"two_way_interior_hub","position":"C","players":42,"avg_wins":48.6,"playoff_rate":0.71}],"count":1,"total_matches":42}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/roster-construction/archetype-advanced/players</span><p>Find players mapped to an archetype, with optional position, team, and limit filters.</p></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/roster-construction/competitive-traits/summary</span><p>Return Motor, Decision, and Pressure trait summaries.</p><div class="code">{"players":[{"player_id":"203999","name":"Example Player","archetype":"two_way_interior_hub","composite_z":1.24,"signal":"positive"}],"count":1}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/roster-construction/competitive-traits/teams/{team}</span><p>Inspect team-level trait and roster-construction signals.</p></div></section>
-<section class="section docs-section" id="tools"><div class="section-head"><p class="eyebrow">09 · Decision tools</p><h2>Put the model inside the workflow.</h2></div><div class="endpoint"><span class="method">POST</span><span class="path">/tools/lineup/optimize</span><p>Build a lineup from a candidate pool.</p><div class="code">{"player_ids":["203999","1628983","1630552"],"roster_size":2}
+{"player":{"player_id":"203999","name":"Example Player","team":"DEN","position":"C"},"projection":{"pts":26.8,"reb":12.1,"ast":8.9},"variance_and_confidence":{"pts_std":5.42,"pts_conf":0.72},"risk":{"availability":"medium","volatility":"medium"},"archetype_profile":{"primary":"two_way_interior_hub","fit_score":0.81},"competitive_traits":{"motor":0.74,"decision":0.69,"pressure":0.77},"historical_comps":[{"name":"Comparable Player","similarity":0.86}],"capability_flags":["rebounding","rim_pressure","playmaking"]}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/comps/search</span>
+<p>Search the historical comparison archive.</p>
+<div class="code">{"query":"Shai","matches":[{"player_id":"203999","player_name":"Shai Gilgeous-Alexander","team":"OKC","similarity":0.91}],"count":1}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/comps/player/{player_id}</span>
+<p>Return the comparison set for one canonical player.</p>
+</div>
+</section>
+<section class="section docs-section" id="archetypes">
+<div class="section-head">
+<p class="eyebrow">08 · Archetypes and traits</p>
+<h2>Turn player production into roster meaning.</h2>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/roster-construction/archetype-advanced/summary</span>
+<p>Summarize advanced roster archetypes and player-shape signals.</p>
+<div class="code">{"baselines":[{"archetype":"two_way_interior_hub","position":"C","players":42,"avg_wins":48.6,"playoff_rate":0.71}],"count":1,"total_matches":42}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/roster-construction/archetype-advanced/players</span>
+<p>Find players mapped to an archetype, with optional position, team, and limit filters.</p>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/roster-construction/competitive-traits/summary</span>
+<p>Return Motor, Decision, and Pressure trait summaries.</p>
+<div class="code">{"players":[{"player_id":"203999","name":"Example Player","archetype":"two_way_interior_hub","composite_z":1.24,"signal":"positive"}],"count":1}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/roster-construction/competitive-traits/teams/{team}</span>
+<p>Inspect team-level trait and roster-construction signals.</p>
+</div>
+</section>
+<section class="section docs-section" id="tools">
+<div class="section-head">
+<p class="eyebrow">09 · Decision tools</p>
+<h2>Put the model inside the workflow.</h2>
+</div>
+<div class="endpoint">
+<span class="method">POST</span>
+<span class="path">/tools/lineup/optimize</span>
+<p>Build a lineup from a candidate pool.</p>
+<div class="code">{"player_ids":["203999","1628983","1630552"],"roster_size":2}
 
-{"lineup":[{"player_id":"203999","projected_fantasy_points":48.6},{"player_id":"1628983","projected_fantasy_points":41.2}],"bench":["1630552"],"projected_total_fantasy_points":89.8}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/similar-players</span><p>Find current players with a similar production and role shape.</p><div class="code">GET /tools/similar-players?player_id=203999&limit=5
+{"lineup":[{"player_id":"203999","projected_fantasy_points":48.6},{"player_id":"1628983","projected_fantasy_points":41.2}],"bench":["1630552"],"projected_total_fantasy_points":89.8}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/similar-players</span>
+<p>Find current players with a similar production and role shape.</p>
+<div class="code">GET /tools/similar-players?player_id=203999&limit=5
 
-{"target":{"player_id":"203999","name":"Example Player"},"matches":[{"player_id":"1628983","name":"Comparable Player","similarity":0.86}],"count":1}</div></div><div class="endpoint"><span class="method">GET</span><span class="path">/tools/streaming-candidates</span><p>Surface short-term candidates with a model-derived stream score.</p><div class="code">GET /tools/streaming-candidates?limit=10
+{"target":{"player_id":"203999","name":"Example Player"},"matches":[{"player_id":"1628983","name":"Comparable Player","similarity":0.86}],"count":1}</div>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/tools/streaming-candidates</span>
+<p>Surface short-term candidates with a model-derived stream score.</p>
+<div class="code">GET /tools/streaming-candidates?limit=10
 
-{"candidates":[{"player_id":"1630552","name":"Example Player","stream_score":0.78,"reasons":["minutes_path","schedule_density"]}],"count":1}</div></div><div class="endpoint"><span class="method">POST</span><span class="path">/tools/trade/analyze</span><p>Compare outgoing and incoming players on projection, auction value, and roster impact.</p><div class="code">{"give_player_ids":["P1"],"receive_player_ids":["P2","P3"]}
+{"candidates":[{"player_id":"1630552","name":"Example Player","stream_score":0.78,"reasons":["minutes_path","schedule_density"]}],"count":1}</div>
+</div>
+<div class="endpoint">
+<span class="method">POST</span>
+<span class="path">/tools/trade/analyze</span>
+<p>Compare outgoing and incoming players on projection, auction value, and roster impact.</p>
+<div class="code">{"give_player_ids":["P1"],"receive_player_ids":["P2","P3"]}
 
-{"give":{"fantasy_points":42.1,"auction_dollars":18},"receive":{"fantasy_points":50.4,"auction_dollars":25},"summary":{"fantasy_points_delta":8.3,"auction_dollars_delta":7,"verdict":"favorable"}}</div></div></section>
-<section class="section docs-section" id="internal"><div class="section-head"><p class="eyebrow">10 · Protected feeds</p><h2>More data for controlled partners.</h2><p class="lede">Use this feed when the standard projection endpoints are not enough for the product you are operating.</p></div><div class="endpoint"><span class="method">GET</span><span class="path">/api/internal/baseline-projections</span><p>This is a permissioned, higher-granularity baseline feed. It is useful when you need a bulk player contract, category-level fields, minutes, durability, games-played history, auction value, and consistency in one scheduled response; when your product needs stable downstream fields rather than assembling several endpoints; or when you need partner-specific access and delivery controls. It is not required for ordinary projection lookups, player profiles, or single-player analysis.</p><div class="code">{"players":[{"player_id":"203999","name":"Example Player","age":27,"fantasy_points":46.2,"points":26.8,"rebounds":12.1,"assists":8.9,"steals":1.4,"blocks":1.1,"turnovers":2.8,"three_pointers":1.8,"minutes":34.2,"games_played_3yr":74,"auction_dollar":31,"consistency":0.76}]}</div></div></section>
-<section class="section docs-section" id="samples"><div class="section-head"><p class="eyebrow">11 · Samples</p><h2>Download the integration kit.</h2><p class="lede">Use the sample programs to move from a first request to provider comparison, player intelligence, DFS lineup construction, sportsbook signals, and competitive traits.</p></div><div class="card"><div class="cta-row"><a class="button button-primary" href="../api/delquant-api-samples.zip" download>Download all samples</a><a class="button button-secondary" href="../api/samples/README.md" download>Download README</a><a class="button button-secondary" href="../api/openapi.json" download>Download OpenAPI JSON</a></div><p class="fine-print">Examples above show the integration shape and representative payloads. Contact DelQuant for credentials, response contracts, and partner onboarding.</p></div></section>
-</article></div><p class="fine-print" style="margin:0 0 42px">Public reference version: 1.2. JSON examples are representative integration responses; live access, service limits, and commercial terms are confirmed during onboarding.</p></main>
-</body></html>
+{"give":{"fantasy_points":42.1,"auction_dollars":18},"receive":{"fantasy_points":50.4,"auction_dollars":25},"summary":{"fantasy_points_delta":8.3,"auction_dollars_delta":7,"verdict":"favorable"}}</div>
+</div>
+</section>
+<section class="section docs-section" id="internal">
+<div class="section-head">
+<p class="eyebrow">10 · Protected feeds</p>
+<h2>More data for controlled partners.</h2>
+<p class="lede">Use this feed when the standard projection endpoints are not enough for the product you are operating.</p>
+</div>
+<div class="endpoint">
+<span class="method">GET</span>
+<span class="path">/api/internal/baseline-projections</span>
+<p>This is a permissioned, higher-granularity baseline feed. It is useful when you need a bulk player contract, category-level fields, minutes, durability, games-played history, auction value, and consistency in one scheduled response; when your product needs stable downstream fields rather than assembling several endpoints; or when you need partner-specific access and delivery controls. It is not required for ordinary projection lookups, player profiles, or single-player analysis.</p>
+<div class="code">{"players":[{"player_id":"203999","name":"Example Player","age":27,"fantasy_points":46.2,"points":26.8,"rebounds":12.1,"assists":8.9,"steals":1.4,"blocks":1.1,"turnovers":2.8,"three_pointers":1.8,"minutes":34.2,"games_played_3yr":74,"auction_dollar":31,"consistency":0.76}]}</div>
+</div>
+</section>
+<section class="section docs-section" id="samples">
+<div class="section-head">
+<p class="eyebrow">11 · Samples</p>
+<h2>Download the integration kit.</h2>
+<p class="lede">Use the sample programs to move from a first request to provider comparison, player intelligence, DFS lineup construction, sportsbook signals, and competitive traits.</p>
+</div>
+<div class="card">
+<div class="cta-row">
+<a class="button button-primary" href="../api/delquant-api-samples.zip" download>Download all samples</a>
+<a class="button button-secondary" href="../api/samples/README.md" download>Download README</a>
+<a class="button button-secondary" href="../api/openapi.json" download>Download OpenAPI JSON</a>
+</div>
+<p class="fine-print">Examples above show the integration shape and representative payloads. Contact DelQuant for credentials, response contracts, and partner onboarding.</p>
+</div>
+</section>
+</article>
+</div>
+<p class="fine-print" style="margin:0 0 42px">Public reference version: 1.2. JSON examples are representative integration responses; live access, service limits, and commercial terms are confirmed during onboarding.</p>
+</main>
+</body>
+</html>
