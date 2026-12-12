@@ -126,6 +126,6 @@ export function App() {
         </div>
       `}} />
     </section>
-    <footer><a className="brand" href="#top">DELQUANT</a><nav aria-label="Footer navigation"><a href="#intelligence">Platform</a><a href="#solutions">Solutions</a><a href="https://delquant.com/methodology/">Methodology</a><a href="https://delquant.com/developers/">Developers</a><a href="#contact">Contact</a></nav><span>NBA INTELLIGENCE FOR A BRIGHTER EDGE.</span></footer>
+    <footer><a className="brand" href="#top">DELQUANT</a><nav aria-label="Footer navigation"><a href="#intelligence">Platform</a><a href="#solutions">Solutions</a><a href="https://delquant.com/methodology/">Methodology</a><a href="https://delquant.com/developers/">Developers</a><a href="#contact">Contact</a></nav><span>NBA INTELLIGENCE FOR A BRIGHTER EDGE.</span><p className="footer-credit">DelQuant by <a href="https://www.randbalgolabs.com">R&amp;B AlgoLabs</a></p></footer>
   </div>;
 }
